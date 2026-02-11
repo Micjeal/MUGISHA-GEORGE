@@ -23,6 +23,7 @@
         html {
             scroll-behavior: smooth;
             scroll-padding-top: 7rem;
+            scrollbar-gutter: stable;
         }
 
         body {
@@ -1066,36 +1067,15 @@
         @media (prefers-reduced-motion: no-preference) {
             html {
                 scroll-behavior: smooth;
-                scroll-padding-top: 100px; /* Account for fixed header */
             }
-            
-            /* Custom scrollbar */
-            ::-webkit-scrollbar {
-                width: 10px;
-                height: 10px;
-            }
-            
-            ::-webkit-scrollbar-track {
-                background: #f1f1f1;
-            }
-            
-            ::-webkit-scrollbar-thumb {
-                background: linear-gradient(var(--primary), var(--secondary));
-                border-radius: 5px;
-                transition: background 0.3s ease;
-            }
-            
-            ::-webkit-scrollbar-thumb:hover {
-                background: linear-gradient(var(--secondary), var(--primary));
-            }
-            
+
             /* Fade-in animation for sections */
             .fade-in {
                 opacity: 0;
                 transform: translateY(30px);
                 transition: opacity 0.6s ease-out, transform 0.6s ease-out;
             }
-            
+
             .fade-in.visible {
                 opacity: 1;
                 transform: translateY(0);
@@ -1908,8 +1888,8 @@
         section {
             position: relative;
             scroll-margin-top: 7rem;
-            scroll-snap-align: start;
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(245, 248, 255, 0.78));
+            transition: background 0.45s ease;
         }
 
         section:nth-of-type(even):not(#hero) {
@@ -1929,8 +1909,8 @@
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(244, 247, 255, 0.82));
         }
 
-        body {
-            scroll-snap-type: y proximity;
+        section:target {
+            animation: sectionFocus 0.7s ease;
         }
 
         /* Modern Scrollbar */
@@ -1959,6 +1939,15 @@
         }
 
         /* Keyframe Animations */
+        @keyframes sectionFocus {
+            0% {
+                filter: brightness(1.05);
+            }
+            100% {
+                filter: brightness(1);
+            }
+        }
+
         @keyframes slideInLeft {
             from {
                 opacity: 0;
